@@ -1,6 +1,6 @@
 # k-agent-eval
 
-K1774 · 任务评测集执行 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1774 · 任务评测集执行 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 智能体评测集执行与门禁判定器，统计通过率、工具失败数并在低于及格阈值时触发门禁失败。
 
@@ -11,7 +11,7 @@ K1774 · 任务评测集执行 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import agent_eval;`：
 
 ```sh
-k add kense-labs/k-agent-eval --version "^0.1.0"
+k add kense-labs/k-agent-eval --version "^0.1.1"
 k lock
 k audit
 ```
