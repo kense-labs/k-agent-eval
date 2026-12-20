@@ -1,7 +1,7 @@
 namespace agent_eval;
 
 import std;
-import .internal.core;
+import .internal.agent_eval_core;
 
 struct EvalSummary {
     ok:            bool = false,
@@ -30,7 +30,7 @@ fn run_eval(outcomes: const i64[:], min_pass_rate: f64) -> EvalSummary {
         if outcomes[i] == 1 { passed += 1; }
         else if outcomes[i] == -1 { tf += 1; }
     }
-    let rate = core::pass_ratio(passed, n);
+    let rate = agent_eval_core::pass_ratio(passed, n);
     if rate < min_pass_rate {
         return EvalSummary { ok: false, rc: 2, total: n, passed: passed, tool_failures: tf, pass_rate: rate };
     }

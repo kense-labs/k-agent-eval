@@ -1,4 +1,4 @@
-namespace core;
+namespace agent_eval_core;
 
 import std;
 
