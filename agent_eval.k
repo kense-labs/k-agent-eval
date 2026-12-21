@@ -12,14 +12,14 @@ struct EvalSummary {
     pass_rate:     f64  = 0.0,
 }
 
-fn eval_diagnostic(rc: i64) -> const u8[:] {
+inline fn eval_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid eval suite or pass_rate threshold"; }
     return "eval suite pass rate below gate threshold";
 }
 
 // outcomes: 1=pass, 0=wrong_answer, -1=tool_failure
-fn run_eval(outcomes: const i64[:], min_pass_rate: f64) -> EvalSummary {
+inline fn run_eval(outcomes: const i64[:], min_pass_rate: f64) -> EvalSummary {
     let n = outcomes.len;
     if n < 1 || min_pass_rate < 0.0 || min_pass_rate > 1.0 {
         return EvalSummary { ok: false, rc: 1, .. };
